@@ -7,7 +7,7 @@ import java.util.Arrays;
 import org.junit.jupiter.api.Test;
 import io.github.amayur.openfhe.*;
 
-// port of openfhe-python examples/pke/simple-integers.py and simple-integers-bgvrns.py
+// port of openfhe-python examples/pke/simple-integers.py
 public class SimpleIntegersTest {
     static long[] run(CryptoContext crypto_context) {
         crypto_context.Enable(PKESchemeFeature.PKE);
@@ -76,16 +76,8 @@ public class SimpleIntegersTest {
     }
 
     @Test
-    public void bfvrns() {
+    public void simpleIntegers() {
         CCParamsBFVRNS parameters = new CCParamsBFVRNS();
-        parameters.SetPlaintextModulus(65537);
-        parameters.SetMultiplicativeDepth(2);
-        run(GenCryptoContext(parameters));
-    }
-
-    @Test
-    public void bgvrns() {
-        CCParamsBGVRNS parameters = new CCParamsBGVRNS();
         parameters.SetPlaintextModulus(65537);
         parameters.SetMultiplicativeDepth(2);
         run(GenCryptoContext(parameters));

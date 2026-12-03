@@ -131,19 +131,37 @@ The examples are JUnit tests that check their decrypted results. Run one with
 `./gradlew -Popenfhe.home=$HOME/openfhe test --tests <class name>`.
 
 - FHE for arithmetic over integers (BFV and BGV):
-  - [Simple Code Example (BFV and BGV)](src/test/java/io/github/amayur/openfhe/examples/SimpleIntegersTest.java)
-  - [Simple Code Example with Serialization](src/test/java/io/github/amayur/openfhe/examples/SerializationTest.java)
+  - [Simple Code Example (BFV)](src/test/java/io/github/amayur/openfhe/examples/SimpleIntegersTest.java)
+  - [Simple Code Example (BGV)](src/test/java/io/github/amayur/openfhe/examples/SimpleIntegersBgvrnsTest.java)
+  - [Simple Code Example with Serialization (BFV)](src/test/java/io/github/amayur/openfhe/examples/SimpleIntegersSerialTest.java)
+  - [Simple Code Example with Serialization (BGV)](src/test/java/io/github/amayur/openfhe/examples/SimpleIntegersSerialBgvrnsTest.java)
   - [Proxy Re-Encryption](src/test/java/io/github/amayur/openfhe/examples/PreBufferTest.java)
 - FHE for arithmetic over real and complex numbers (CKKS):
-  - [Simple Code Example, including complex numbers](src/test/java/io/github/amayur/openfhe/examples/SimpleRealNumbersTest.java)
-  - [Polynomial and Arbitrary Smooth Function Evaluation](src/test/java/io/github/amayur/openfhe/examples/PolynomialAndFunctionEvaluationTest.java)
-  - [Simple CKKS Bootstrapping Example](src/test/java/io/github/amayur/openfhe/examples/CkksBootstrappingTest.java)
+  - [Simple Code Example](src/test/java/io/github/amayur/openfhe/examples/SimpleRealNumbersTest.java)
+  - [Simple Code Example with Serialization](src/test/java/io/github/amayur/openfhe/examples/SimpleRealNumbersSerialTest.java)
+  - [Simple Code Example with Composite Scaling](src/test/java/io/github/amayur/openfhe/examples/SimpleRealNumbersCompositeScalingTest.java)
+  - [Complex Numbers, including Bootstrapping](src/test/java/io/github/amayur/openfhe/examples/SimpleComplexNumbersTest.java)
+  - [Advanced Code Example](src/test/java/io/github/amayur/openfhe/examples/AdvancedRealNumbersTest.java)
+  - [Advanced Code Example for High-Precision CKKS (128-bit native integers)](src/test/java/io/github/amayur/openfhe/examples/AdvancedRealNumbers128Test.java)
+  - [Arbitrary Smooth Function Evaluation](src/test/java/io/github/amayur/openfhe/examples/FunctionEvaluationTest.java)
+  - [Simple CKKS Bootstrapping Example](src/test/java/io/github/amayur/openfhe/examples/SimpleCkksBootstrappingTest.java)
+  - [Iterative CKKS Bootstrapping Example](src/test/java/io/github/amayur/openfhe/examples/IterativeCkksBootstrappingTest.java)
+  - [Polynomial Evaluation](src/test/java/io/github/amayur/openfhe/examples/PolynomialEvaluationTest.java)
 - FHE for Boolean circuits and larger plaintext spaces (FHEW/TFHE):
-  - [Boolean Gates, Truth Tables, Function Evaluation and Sign Evaluation](src/test/java/io/github/amayur/openfhe/examples/BinFheTest.java)
+  - [Simple Code Example (GINX)](src/test/java/io/github/amayur/openfhe/examples/BooleanTest.java)
+  - [Code Example with AP Bootstrapping](src/test/java/io/github/amayur/openfhe/examples/BooleanApTest.java)
+  - [Code Example with LMKCDEY Bootstrapping](src/test/java/io/github/amayur/openfhe/examples/BooleanLmkcdeyTest.java)
+  - [Truth Tables of all Boolean Gates](src/test/java/io/github/amayur/openfhe/examples/BooleanTruthTablesTest.java)
+  - [Arbitrary Function Evaluation](src/test/java/io/github/amayur/openfhe/examples/EvalFunctionTest.java)
+  - [Sign Evaluation](src/test/java/io/github/amayur/openfhe/examples/EvalSignTest.java)
 - Scheme Switching:
-  - [CKKS to FHEW Switching and Comparison](src/test/java/io/github/amayur/openfhe/examples/SchemeSwitchingTest.java)
+  - [Examples with Scheme Switching between CKKS and FHEW/TFHE](src/test/java/io/github/amayur/openfhe/examples/SchemeSwitchingTest.java)
 - Threshold FHE:
-  - [Code Example for BGV (3 parties) and BFV (2 parties)](src/test/java/io/github/amayur/openfhe/examples/ThresholdFheTest.java)
+  - [Code Example for BGV (3 parties), BFV and CKKS (2 parties)](src/test/java/io/github/amayur/openfhe/examples/ThresholdFheTest.java)
+  - [Code Example for BFV with 5 parties](src/test/java/io/github/amayur/openfhe/examples/ThresholdFhe5pTest.java)
+  - [Simple Interactive Bootstrapping Example](src/test/java/io/github/amayur/openfhe/examples/InteractiveBootstrappingTest.java)
+  - [Interactive Bootstrapping after Chebyshev Approximation](src/test/java/io/github/amayur/openfhe/examples/TckksInteractiveMpBootstrappingChebyschevTest.java)
+  - [Multi-Party Interactive Bootstrapping](src/test/java/io/github/amayur/openfhe/examples/TckksInteractiveMpBootstrappingTest.java)
 
 ## Usage Notes
 

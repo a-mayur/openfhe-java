@@ -88,32 +88,4 @@ public class SimpleRealNumbersTest {
         System.out.println("x1 rotated by -2 = " + result.GetFormattedValues(precision));
         assertClose(new double[] {4, 5, 0.25, 0.5, 0.75, 1, 2, 3}, result.GetRealPackedValue(), 1e-6);
     }
-
-    @Test
-    public void complexNumbers() {
-        CCParamsCKKSRNS parameters = new CCParamsCKKSRNS();
-        parameters.SetMultiplicativeDepth(2);
-        parameters.SetScalingModSize(50);
-        parameters.SetBatchSize(4);
-        parameters.SetCKKSDataType(COMPLEX);
-        CryptoContext cc = GenCryptoContext(parameters);
-        cc.Enable(PKE);
-        cc.Enable(KEYSWITCH);
-        cc.Enable(LEVELEDSHE);
-        KeyPair keys = cc.KeyGen();
-        cc.EvalMultKeyGen(keys.secretKey());
-
-        Complex[] z = {new Complex(1, 1), new Complex(2, -1), new Complex(0, 3), new Complex(-1, 0)};
-        Ciphertext c = cc.Encrypt(keys.publicKey(), cc.MakeCKKSPackedPlaintext(z));
-        Ciphertext r = cc.EvalAdd(cc.EvalMult(c, new Complex(2, 1)), new Complex(0, 1));
-        Plaintext pt = cc.Decrypt(keys.secretKey(), r);
-        pt.SetLength(4);
-        Complex[] out = pt.GetCKKSPackedValue();
-        double[][] expected = {{1, 4}, {5, 1}, {-3, 7}, {-2, 0}};
-        for (int i = 0; i < 4; i++) {
-            assertEquals(expected[i][0], out[i].real(), 1e-6);
-            assertEquals(expected[i][1], out[i].imag(), 1e-6);
-        }
-        System.out.println("(z * (2+1j)) + 1j = " + java.util.Arrays.toString(out));
-    }
 }
