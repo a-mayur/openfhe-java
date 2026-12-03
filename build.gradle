@@ -3,7 +3,8 @@ plugins {
 }
 
 group = 'io.github.a-mayur'
-version = '1.6.1-SNAPSHOT'
+// CI sets -PreleaseVersion from the git tag
+version = findProperty('releaseVersion') ?: '1.6.1-SNAPSHOT'
 
 def javacppVersion = '1.5.14'
 // install prefix of OpenFHE: -Popenfhe.home=... or OPENFHE_HOME
