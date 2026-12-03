@@ -57,6 +57,19 @@ tasks.named('jar') {
     metaInf { from 'LICENSE', 'THIRD-PARTY-NOTICES' }
 }
 
+// standalone jar: classes, bundled natives and the JavaCPP runtime, nothing else needed on the classpath
+tasks.register('allJar', Jar) {
+    archiveClassifier = 'all'
+    from sourceSets.main.output
+    from({ configurations.runtimeClasspath.collect { zipTree(it) } }) {
+        exclude 'META-INF/MANIFEST.MF', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'module-info.class'
+    }
+    metaInf { from 'LICENSE', 'THIRD-PARTY-NOTICES' }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.named('assemble') { dependsOn 'allJar' }
+
 tasks.named('test') {
     useJUnitPlatform()
     // OpenFHE's key stores are process-wide and native memory isn't seen by the GC
