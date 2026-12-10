@@ -1,9 +1,11 @@
 plugins {
     id 'java-library'
+    id 'com.vanniktech.maven.publish' version '0.37.0'
 }
 
 group = 'io.github.a-mayur'
-version = '1.6.1-SNAPSHOT'
+// CI sets -PreleaseVersion from the git tag
+version = findProperty('releaseVersion') ?: '1.6.1-SNAPSHOT'
 
 def javacppVersion = '1.5.14'
 // install prefix of OpenFHE: -Popenfhe.home=... or OPENFHE_HOME
@@ -77,4 +79,35 @@ tasks.named('test') {
     // JavaCPP caps RSS at 4x heap by default, BinFHE bootstrapping keys alone need ~5 GB of native memory
     systemProperty 'org.bytedeco.javacpp.maxPhysicalBytes', '0'
     testLogging { events 'failed'; exceptionFormat 'full' }
+}
+
+// Maven Central: credentials and signing key come from ORG_GRADLE_PROJECT_* environment variables in CI
+mavenPublishing {
+    publishToMavenCentral()
+    // local builds have no key; Maven Central requires signed artifacts
+    if (findProperty('signingInMemoryKey')) signAllPublications()
+    coordinates('io.github.a-mayur', 'openfhe-java', version.toString())
+    pom {
+        name = 'OpenFHE-Java'
+        description = 'Java bindings for the OpenFHE fully homomorphic encryption library (BFV, BGV, CKKS, FHEW/TFHE)'
+        url = 'https://github.com/a-mayur/openfhe-java'
+        licenses {
+            license {
+                name = 'BSD-2-Clause'
+                url = 'https://opensource.org/licenses/BSD-2-Clause'
+            }
+        }
+        developers {
+            developer {
+                id = 'a-mayur'
+                name = 'Mayur Agarkar'
+                url = 'https://github.com/a-mayur'
+            }
+        }
+        scm {
+            url = 'https://github.com/a-mayur/openfhe-java'
+            connection = 'scm:git:https://github.com/a-mayur/openfhe-java.git'
+            developerConnection = 'scm:git:ssh://git@github.com/a-mayur/openfhe-java.git'
+        }
+    }
 }
